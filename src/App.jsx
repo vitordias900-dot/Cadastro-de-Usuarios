@@ -1,7 +1,7 @@
 
 import './App.css'
 import { useState } from 'react'
-
+import UserCard from './components/UserCard'
 function App() {
 
   const [name, setName] = useState()
@@ -90,23 +90,12 @@ function App() {
 
       <div className='User-List'>
 
-        {users.map((user) => (
-          <div key={user.id}>
-             <p>{user.name}</p>
-              <p>{user.email}</p>
-              <p>{user.age}</p>
-              <p>{user.sexo}</p>
-              <p>{user.date}</p>
-              <p>{user.cel}</p>
-          </div>
-         
-
-        ) )}
-        
+       {users.map((user) => (
+         <UserCard key={user.id} user={user}/>
+        ))}
       </div>
 
     </div>
-    
   )
 }
 
