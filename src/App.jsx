@@ -1,5 +1,5 @@
-import './App.css'
 import { useState } from 'react'
+import './App.css'
 import UserCard from './components/UserCard'
 
 function App() {
@@ -13,11 +13,18 @@ function App() {
   const hoje = new Date()
   const dataMaxima = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, '0')}-${String(hoje.getDate()).padStart(2, '0')}`
 
+  function mostrarMensagem(event, mensagem) {
+    event.currentTarget.setCustomValidity(mensagem)
+  }
+
+  function limparMensagem(event) {
+    event.currentTarget.setCustomValidity('')
+  }
+
   function handleSubmit(event) {
     event.preventDefault()
 
     const emailLimpo = email.trim().toLowerCase()
-
     const emailJaExiste = users.some(user => user.email === emailLimpo)
 
     if (emailJaExiste) {
@@ -52,10 +59,12 @@ function App() {
           <label htmlFor='name'>Nome</label>
           <input
             id='name'
-            placeholder='Digite seu nome completo'
             type='text'
+            placeholder='Nome completo'
             value={name}
             onChange={event => setName(event.target.value)}
+            onInvalid={event => mostrarMensagem(event, 'Preencha o nome.')}
+            onInput={limparMensagem}
             required
           />
         </div>
@@ -64,10 +73,12 @@ function App() {
           <label htmlFor='email'>E-mail</label>
           <input
             id='email'
-            placeholder='Digite seu e-mail'
             type='email'
+            placeholder='Digite seu e-mail'
             value={email}
             onChange={event => setEmail(event.target.value)}
+            onInvalid={event => mostrarMensagem(event, 'Preencha um e-mail válido.')}
+            onInput={limparMensagem}
             required
           />
         </div>
@@ -77,7 +88,11 @@ function App() {
           <select
             id='sexo'
             value={sexo}
-            onChange={event => setSexo(event.target.value)}
+            onChange={event => {
+              setSexo(event.target.value)
+              limparMensagem(event)
+            }}
+            onInvalid={event => mostrarMensagem(event, 'Selecione o sexo.')}
             required
           >
             <option value='' disabled>Selecione o sexo</option>
@@ -89,14 +104,15 @@ function App() {
         </div>
 
         <div className='field'>
-          <label htmlFor='date'>Data de Nascimento</label>
+          <label htmlFor='date'>Data de nascimento</label>
           <input
             id='date'
             type='date'
-            lang="pt-BR"
-            max={dataMaxima}
             value={date}
+            max={dataMaxima}
             onChange={event => setDate(event.target.value)}
+            onInvalid={event => mostrarMensagem(event, 'Informe a data de nascimento.')}
+            onInput={limparMensagem}
             required
           />
         </div>
@@ -105,12 +121,14 @@ function App() {
           <label htmlFor='cel'>Celular</label>
           <input
             id='cel'
-            placeholder='(11) 99999-9999'
             type='tel'
-            pattern='[0-9()\- ]{10,15}'
-            title='(11) 99999-9999'
+            placeholder='(11) 99999-9999'
             value={cel}
+            pattern='\(?[0-9]{2}\)? ?9[0-9]{4}-?[0-9]{4}'
+            title='Digite um celular válido'
             onChange={event => setCel(event.target.value)}
+            onInvalid={event => mostrarMensagem(event, 'Digite um celular válido')}
+            onInput={limparMensagem}
             required
           />
         </div>
@@ -119,7 +137,7 @@ function App() {
       </form>
 
       <div className='user-list'>
-        {users.map((user) => (
+        {users.map(user => (
           <UserCard key={user.id} user={user} />
         ))}
       </div>
