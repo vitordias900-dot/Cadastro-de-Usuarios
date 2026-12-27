@@ -19,16 +19,38 @@ form {
   margin-bottom: 2rem;
 }
 
-form input, form button {
+form input, form select, form button {
   padding: 0.8rem;
   border-radius: .7rem;
   font-size: 1rem;
   border: 1px solid #eee;
 }
 
-form input:focus {
+form input:focus, form select:focus {
   border-color: #667eea;
   outline: none;
+}
+
+form select {
+  background-color: white;
+  color: #333;
+  font: inherit;
+}
+
+form select:invalid {
+  color: #757575;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #333;
 }
 
 form button {
