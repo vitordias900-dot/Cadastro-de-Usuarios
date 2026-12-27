@@ -6,7 +6,7 @@ function UserCard({user}){
 
     return(
         <div className='user-card'>
-            <img className='user-card-avatar'  src={`https://robohash.org/${user.id}`} />
+            <img className='user-card-avatar' src={`https://robohash.org/${user.id}`} alt={`Avatar de ${user.name}`} />
             <div className='user-card-info'>
                 <p>Nome: {user.name}</p>
                 <p>Email: { user.email}</p>
@@ -16,12 +16,7 @@ function UserCard({user}){
                 <p>Celular: {user.cel}</p>
             </div>
         </div>
-            
-            
-    
     )
-        
 }
-
 
 export default UserCard

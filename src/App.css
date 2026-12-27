@@ -26,6 +26,11 @@ form input, form button {
   border: 1px solid #eee;
 }
 
+form input:focus {
+  border-color: #667eea;
+  outline: none;
+}
+
 form button {
   background: linear-gradient(135deg, #667eea, #764ba2);
   color: white;

@@ -1,20 +1,15 @@
-
 import './App.css'
 import { useState } from 'react'
 import UserCard from './components/UserCard'
+
 function App() {
-
-  const [name, setName] = useState()
-  const [email, setEmail] = useState()
-  const [age, setAge] = useState()
-  const [sexo, setSexo] = useState()
-  const [date, setDate] = useState()
-  const [cel, setCel] = useState()
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [age, setAge] = useState('')
+  const [sexo, setSexo] = useState('')
+  const [date, setDate] = useState('')
+  const [cel, setCel] = useState('')
   const [users, setUsers] = useState([])
-  
-
-
-
 
   function handleSubmit(event) {
     event.preventDefault()
@@ -26,75 +21,81 @@ function App() {
       age,
       sexo,
       date,
-      cel,
-      users
+      cel
     }
 
     setUsers([...users, newUser])
+
+    setName('')
+    setEmail('')
+    setAge('')
+    setSexo('')
+    setDate('')
+    setCel('')
   }
- 
 
   return (
-    
     <div className='app'>
-     <h1>Cadastro de Usuários</h1>
+      <h1>Cadastro de Usuários</h1>
 
       <form onSubmit={handleSubmit}>
-        <input 
-          placeholder='Nome' 
+        <input
+          placeholder='Nome'
           type='text'
           value={name}
           onChange={event => setName(event.target.value)}
+          required
         />
 
-        <input 
-          placeholder='E-mail' 
+        <input
+          placeholder='E-mail'
           type='email'
           value={email}
           onChange={event => setEmail(event.target.value)}
+          required
         />
 
-        <input 
+        <input
           placeholder='Idade'
           type='number'
           value={age}
           onChange={event => setAge(event.target.value)}
+          required
         />
 
-        <input 
-          placeholder='Sexo' 
+        <input
+          placeholder='Sexo'
           type='text'
           value={sexo}
           onChange={event => setSexo(event.target.value)}
+          required
         />
 
-        <input 
-          placeholder='Data de Nascimento' 
+        <input
+          placeholder='Data de Nascimento'
           type='date'
           lang="pt-BR"
           value={date}
           onChange={event => setDate(event.target.value)}
+          required
         />
 
-        <input 
+        <input
           placeholder='Celular'
           type='tel'
           value={cel}
           onChange={event => setCel(event.target.value)}
-        
+          required
         />
 
-          <button type='submit'>Cadastrar</button>
-
+        <button type='submit'>Cadastrar</button>
       </form>
 
-      <div className='User-List'>
-
-       {users.map((user) => (
-         <UserCard key={user.id} user={user}/>
+      <div className='user-list'>
+        {users.map((user) => (
+          <UserCard key={user.id} user={user} />
         ))}
       </div>
-
     </div>
   )
 }

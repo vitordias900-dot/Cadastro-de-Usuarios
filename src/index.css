@@ -10,3 +10,7 @@ body {
   color: #333;
   background: linear-gradient(135deg, #667eea, #764ba2);
 }
+
+input, button {
+  font: inherit;
+}
