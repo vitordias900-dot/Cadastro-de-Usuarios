@@ -1,7 +1,7 @@
 import './UserCard.css'
 
 function calcularIdade(dataNascimento) {
-  const [ano, mes, dia] = dataNascimento.split('-').map(Number)
+  const [ano, mes, dia] = dataNascimento.split('T')[0].split('-').map(Number)
   const hoje = new Date()
   let idade = hoje.getFullYear() - ano
   const mesAtual = hoje.getMonth() + 1
@@ -30,31 +30,35 @@ function pegarIniciais(nome) {
 }
 
 function formatarData(data) {
-  const [ano, mes, dia] = data.split('-')
+  const [ano, mes, dia] = data.split('T')[0].split('-')
   return `${dia}/${mes}/${ano}`
 }
 
 function UserCard({ user, onRemove }) {
+  const nome = user.nome ?? user.name ?? 'Sem nome'
+  const dataNascimento = user.dataNascimento
+  const idade = user.idade ?? (dataNascimento ? calcularIdade(dataNascimento) : '—')
+
   return (
     <div className='user-card'>
       <div className='user-card-avatar' aria-hidden='true'>
-        {pegarIniciais(user.name)}
+        {pegarIniciais(nome)}
       </div>
 
       <div className='user-card-info'>
-        <p>Nome: {user.name}</p>
+        <p>Nome: {nome}</p>
         <p>Email: {user.email}</p>
-        <p>Idade: {calcularIdade(user.date)}</p>
-        <p>Sexo: {user.sexo}</p>
-        <p>Data: {formatarData(user.date)}</p>
-        <p>Celular: {user.cel}</p>
+        <p>Idade: {idade}</p>
+        <p>Sexo: {user.sexo ?? '—'}</p>
+        <p>Data: {dataNascimento ? formatarData(dataNascimento) : '—'}</p>
+        <p>Celular: {user.celular ?? '—'}</p>
       </div>
 
       <button
         className='user-card-remove'
         type='button'
         onClick={onRemove}
-        aria-label={`Remover ${user.name}`}
+        aria-label={`Remover ${nome}`}
       >
         Remover
       </button>

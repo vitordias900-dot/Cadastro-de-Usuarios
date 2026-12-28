@@ -1,6 +1,28 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 import UserCard from './components/UserCard'
+import axios from 'axios'
+
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5500'
+
+function formatarCelular(valor) {
+  const numeros = valor.replace(/\D/g, '').slice(0, 11)
+
+  if (numeros.length === 0) return ''
+  if (numeros.length <= 2) {
+    return numeros.length === 2 ? `(${numeros})` : `(${numeros}`
+  }
+
+  const ddd = numeros.slice(0, 2)
+  const numero = numeros.slice(2)
+
+  if (numero.length <= 5) {
+    return `(${ddd}) ${numero}`
+  }
+
+  return `(${ddd}) ${numero.slice(0, 5)}-${numero.slice(5)}`
+}
+
 
 function App() {
   const [name, setName] = useState('')
@@ -9,6 +31,23 @@ function App() {
   const [date, setDate] = useState('')
   const [cel, setCel] = useState('')
   const [users, setUsers] = useState([])
+
+useEffect(() => {
+  async function buscarUsuarios(){
+    try {
+      const resposta = await axios.get(`${API_URL}/usuarios`)
+      setUsers(resposta.data)
+    } catch (error) {
+      console.error('Erro ao buscar usuários:', error)
+    }
+  }
+
+  buscarUsuarios()
+}, [])
+
+
+
+
 
   const hoje = new Date()
   const dataMaxima = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, '0')}-${String(hoje.getDate()).padStart(2, '0')}`
@@ -21,7 +60,7 @@ function App() {
     event.currentTarget.setCustomValidity('')
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
 
     const emailLimpo = email.trim().toLowerCase()
@@ -32,27 +71,32 @@ function App() {
       return
     }
 
-    const newUser = {
-      id: crypto.randomUUID(),
-      name: name.trim(),
+    const novoUsuario = {
+      nome: name.trim(),
       email: emailLimpo,
       sexo,
-      date,
-      cel: cel.trim()
+      dataNascimento: date,
+      celular: cel.trim()
     }
 
-    setUsers(usersAnteriores => [...usersAnteriores, newUser])
+    try {
+      const resposta = await axios.post(`${API_URL}/usuarios`, novoUsuario)
+      setUsers(usuariosAnteriores => [...usuariosAnteriores, resposta.data])
 
-    setName('')
-    setEmail('')
-    setSexo('')
-    setDate('')
-    setCel('')
+      setName('')
+      setEmail('')
+      setSexo('')
+      setDate('')
+      setCel('')
+    } catch (error) {
+      console.error('Erro ao cadastrar usuário:', error)
+      alert('Não foi possível cadastrar o usuário. Verifique o console e tente novamente.')
+    }
   }
 
   function removerUsuario(id) {
     setUsers(usuariosAtuais =>
-       usuariosAtuais.filter(user => user.id !== id))
+       usuariosAtuais.filter(user => user._id !== id))
   }
 
   return (
@@ -127,11 +171,13 @@ function App() {
           <input
             id='cel'
             type='tel'
-            placeholder='(11) 99999-9999'
+            inputMode='numeric'
+            placeholder='(16) 99999-9999'
             value={cel}
             pattern='\(?[0-9]{2}\)? ?9[0-9]{4}-?[0-9]{4}'
             title='Digite um celular válido'
-            onChange={event => setCel(event.target.value)}
+            maxLength={15}
+            onChange={event => setCel(formatarCelular(event.target.value))}
             onInvalid={event => mostrarMensagem(event, 'Digite um celular válido')}
             onInput={limparMensagem}
             required
@@ -144,9 +190,9 @@ function App() {
       <div className='user-list'>
         {users.map(user => (
           <UserCard
-            key={user.id}
+            key={user._id}
             user={user}
-            onRemove={() => removerUsuario(user.id)}
+            onRemove={() => removerUsuario(user._id)}
           />
         ))}
       </div>
