@@ -8,7 +8,7 @@ app.use(express.json())
 
 app.use((request, response, next) => {
   response.header('Access-Control-Allow-Origin', frontendOrigin)
-  response.header('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS')
+  response.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS')
   response.header('Access-Control-Allow-Headers', 'Content-Type')
 
   if (request.method === 'OPTIONS') {
@@ -45,6 +45,20 @@ app.post('/usuarios', async (request, response) => {
    const usuarioCriado = await Usuario.create(request.body)
 
   response.json(usuarioCriado)
+})
+
+app.put('/usuarios/:id', async (request, response) => {
+  const usuarioAtualizado = await Usuario.findByIdAndUpdate(
+    request.params.id,
+    request.body,
+    { new: true, runValidators: true }
+  )
+
+  if (!usuarioAtualizado) {
+    return response.status(404).json({ erro: 'Usuário não encontrado.' })
+  }
+
+  response.json(usuarioAtualizado)
 })
 
 app.delete('/usuarios/:id', async (request, response) => {

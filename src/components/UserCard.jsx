@@ -7,8 +7,6 @@ function calcularIdade(dataNascimento) {
   const mesAtual = hoje.getMonth() + 1
   const diaAtual = hoje.getDate()
 
-
-
   if (mesAtual < mes || (mesAtual === mes && diaAtual < dia)) {
     idade = idade - 1
   }
@@ -34,7 +32,7 @@ function formatarData(data) {
   return `${dia}/${mes}/${ano}`
 }
 
-function UserCard({ user, onRemove }) {
+function UserCard({ user, onRemove, onEdit }) {
   const nome = user.nome ?? user.name ?? 'Sem nome'
   const dataNascimento = user.dataNascimento
   const idade = user.idade ?? (dataNascimento ? calcularIdade(dataNascimento) : '—')
@@ -54,14 +52,25 @@ function UserCard({ user, onRemove }) {
         <p>Celular: {user.celular ?? '—'}</p>
       </div>
 
-      <button
-        className='user-card-remove'
-        type='button'
-        onClick={onRemove}
-        aria-label={`Remover ${nome}`}
-      >
-        Remover
-      </button>
+      <div className='user-card-actions'>
+        <button
+          className='user-card-remove'
+          type='button'
+          onClick={onRemove}
+          aria-label={`Remover ${nome}`}
+        >
+          Remover
+        </button>
+
+        <button
+          className='user-card-edit'
+          type='button'
+          onClick={onEdit}
+          aria-label={`Editar ${nome}`}
+        >
+          Editar
+        </button>
+      </div>
     </div>
   )
 }
