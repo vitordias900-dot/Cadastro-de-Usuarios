@@ -50,6 +50,11 @@ function App() {
     setCel('')
   }
 
+  function removerUsuario(id) {
+    setUsers(usuariosAtuais =>
+       usuariosAtuais.filter(user => user.id !== id))
+  }
+
   return (
     <div className='app'>
       <h1>Cadastro de Usuários</h1>
@@ -138,7 +143,11 @@ function App() {
 
       <div className='user-list'>
         {users.map(user => (
-          <UserCard key={user.id} user={user} />
+          <UserCard
+            key={user.id}
+            user={user}
+            onRemove={() => removerUsuario(user.id)}
+          />
         ))}
       </div>
     </div>

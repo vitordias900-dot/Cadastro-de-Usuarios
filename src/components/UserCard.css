@@ -2,6 +2,7 @@
   display: flex;
   align-items: center;
   gap: 1rem;
+  flex-wrap: wrap;
   padding: 1rem 1.25rem;
   background-color: #fff;
   border-radius: 0.8rem;
@@ -24,3 +25,22 @@
 
 .user-card-info {
 }
+
+.user-card-remove {
+  margin-left: auto;
+  padding: 0.65rem 0.9rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: #dc3545;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.15s;
+}
+
+.user-card-remove:hover {
+  background: #bb777e;
+  transform: translateY(-1px);
+}
+

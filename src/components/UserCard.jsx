@@ -7,6 +7,8 @@ function calcularIdade(dataNascimento) {
   const mesAtual = hoje.getMonth() + 1
   const diaAtual = hoje.getDate()
 
+
+
   if (mesAtual < mes || (mesAtual === mes && diaAtual < dia)) {
     idade = idade - 1
   }
@@ -27,7 +29,12 @@ function pegarIniciais(nome) {
   return (primeira + ultima).toUpperCase()
 }
 
-function UserCard({ user }) {
+function formatarData(data) {
+  const [ano, mes, dia] = data.split('-')
+  return `${dia}/${mes}/${ano}`
+}
+
+function UserCard({ user, onRemove }) {
   return (
     <div className='user-card'>
       <div className='user-card-avatar' aria-hidden='true'>
@@ -39,9 +46,18 @@ function UserCard({ user }) {
         <p>Email: {user.email}</p>
         <p>Idade: {calcularIdade(user.date)}</p>
         <p>Sexo: {user.sexo}</p>
-        <p>Data: {user.date}</p>
+        <p>Data: {formatarData(user.date)}</p>
         <p>Celular: {user.cel}</p>
       </div>
+
+      <button
+        className='user-card-remove'
+        type='button'
+        onClick={onRemove}
+        aria-label={`Remover ${user.name}`}
+      >
+        Remover
+      </button>
     </div>
   )
 }
