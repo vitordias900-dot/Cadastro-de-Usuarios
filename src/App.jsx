@@ -9,6 +9,7 @@ function formatarCelular(valor) {
   const numeros = valor.replace(/\D/g, '').slice(0, 11)
 
   if (numeros.length === 0) return ''
+
   if (numeros.length <= 2) {
     return numeros.length === 2 ? `(${numeros})` : `(${numeros}`
   }
@@ -23,7 +24,6 @@ function formatarCelular(valor) {
   return `(${ddd}) ${numero.slice(0, 5)}-${numero.slice(5)}`
 }
 
-
 function App() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -32,22 +32,19 @@ function App() {
   const [cel, setCel] = useState('')
   const [users, setUsers] = useState([])
 
-useEffect(() => {
-  async function buscarUsuarios(){
-    try {
-      const resposta = await axios.get(`${API_URL}/usuarios`)
-      setUsers(resposta.data)
-    } catch (error) {
-      console.error('Erro ao buscar usuários:', error)
+  useEffect(() => {
+    async function buscarUsuarios() {
+      try {
+        const resposta = await axios.get(`${API_URL}/usuarios`)
+
+        setUsers(resposta.data)
+      } catch (error) {
+        console.error('Erro ao buscar usuários:', error)
+      }
     }
-  }
 
-  buscarUsuarios()
-}, [])
-
-
-
-
+    buscarUsuarios()
+  }, [])
 
   const hoje = new Date()
   const dataMaxima = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, '0')}-${String(hoje.getDate()).padStart(2, '0')}`
@@ -81,6 +78,7 @@ useEffect(() => {
 
     try {
       const resposta = await axios.post(`${API_URL}/usuarios`, novoUsuario)
+
       setUsers(usuariosAnteriores => [...usuariosAnteriores, resposta.data])
 
       setName('')
@@ -90,13 +88,22 @@ useEffect(() => {
       setCel('')
     } catch (error) {
       console.error('Erro ao cadastrar usuário:', error)
+
       alert('Não foi possível cadastrar o usuário. Verifique o console e tente novamente.')
     }
   }
 
-  function removerUsuario(id) {
-    setUsers(usuariosAtuais =>
-       usuariosAtuais.filter(user => user._id !== id))
+  async function removerUsuario(id) {
+    try {
+      await axios.delete(`${API_URL}/usuarios/${id}`)
+
+      setUsers(usuariosAtuais =>
+        usuariosAtuais.filter(user => user._id !== id))
+    } catch (error) {
+      console.error('Erro ao remover usuário:', error)
+
+      alert('Não foi possível remover o usuário. Tente novamente.')
+    }
   }
 
   return (
