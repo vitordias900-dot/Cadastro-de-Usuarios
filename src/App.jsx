@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
+import { Navigate, Route, Routes, useNavigate } from 'react-router-dom'
 import './App.css'
-import UserCard from './components/UserCard'
-import UserForm from './components/UserForm'
+import CadastroPage from './pages/CadastroPage'
+import UsuariosPage from './pages/UsuariosPage'
 import {
   atualizarUsuario,
   buscarUsuarios,
@@ -12,6 +13,7 @@ import {
 function App() {
   const [usuarios, setUsuarios] = useState([])
   const [usuarioEmEdicao, setUsuarioEmEdicao] = useState(null)
+  const navigate = useNavigate()
 
   useEffect(() => {
     async function carregarUsuarios() {
@@ -37,6 +39,7 @@ function App() {
           )
         )
         setUsuarioEmEdicao(null)
+        navigate('/usuarios')
       } else {
         const usuarioCriado = await criarUsuario(usuario)
         setUsuarios(usuariosAtuais => [...usuariosAtuais, usuarioCriado])
@@ -62,28 +65,37 @@ function App() {
     }
   }
 
-  return (
-    <div className='app'>
-      <h1>Cadastro de Usuários</h1>
+  function editarUsuario(usuario) {
+    setUsuarioEmEdicao(usuario)
+    navigate('/')
+  }
 
-      <UserForm
-        key={usuarioEmEdicao?._id ?? 'novo'}
-        usuarios={usuarios}
-        usuarioEmEdicao={usuarioEmEdicao}
-        onSave={salvarUsuario}
+  return (
+    <Routes>
+      <Route
+        path='/'
+        element={
+          <CadastroPage
+            usuarios={usuarios}
+            usuarioEmEdicao={usuarioEmEdicao}
+            onSave={salvarUsuario}
+          />
+        }
       />
 
-      <div className='user-list'>
-        {usuarios.map(usuario => (
-          <UserCard
-            key={usuario._id}
-            user={usuario}
-            onRemove={() => removerUsuario(usuario._id)}
-            onEdit={() => setUsuarioEmEdicao(usuario)}
+      <Route
+        path='/usuarios'
+        element={
+          <UsuariosPage
+            usuarios={usuarios}
+            onRemove={removerUsuario}
+            onEdit={editarUsuario}
           />
-        ))}
-      </div>
-    </div>
+        }
+      />
+
+      <Route path='*' element={<Navigate to='/' replace />} />
+    </Routes>
   )
 }
 
